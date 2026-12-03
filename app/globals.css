@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* ─── Dark mode via .dark class ─────────────────────────── */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── Design tokens ──────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --ss-bg:       #f5f5f7;
+  --ss-surface:  #ffffff;
+  --ss-raised:   #f0f0f3;
+  --ss-input:    #e8e8ed;
+  --ss-sidebar:  #f0f0f3;
+  --ss-overlay:  rgba(0,0,0,0.04);
+
+  /* Borders */
+  --ss-border:    rgba(0,0,0,0.07);
+  --ss-border-md: rgba(0,0,0,0.13);
+
+  /* Text */
+  --ss-text:    #1d1d1f;
+  --ss-text2:   rgba(29,29,31,0.55);
+  --ss-text3:   rgba(29,29,31,0.35);
+
+  /* Scrollbar */
+  --ss-scroll-thumb: rgba(0,0,0,0.15);
+}
+
+.dark {
+  /* Backgrounds */
+  --ss-bg:       #0c0b0b;
+  --ss-surface:  #161415;
+  --ss-raised:   #1e1c1d;
+  --ss-input:    #2c2a2b;
+  --ss-sidebar:  #111010;
+  --ss-overlay:  rgba(255,255,255,0.03);
+
+  /* Borders */
+  --ss-border:    rgba(255,255,255,0.07);
+  --ss-border-md: rgba(255,255,255,0.13);
+
+  /* Text */
+  --ss-text:    #f5f5f7;
+  --ss-text2:   rgba(245,245,247,0.55);
+  --ss-text3:   rgba(245,245,247,0.35);
+
+  /* Scrollbar */
+  --ss-scroll-thumb: rgba(255,255,255,0.15);
+}
+
+/* ─── Tailwind theme registration ────────────────────────── */
+@theme inline {
+  --color-ss-bg:      var(--ss-bg);
+  --color-ss-surface: var(--ss-surface);
+  --color-ss-raised:  var(--ss-raised);
+  --color-ss-input:   var(--ss-input);
+  --color-ss-sidebar: var(--ss-sidebar);
+}
+
+/* ─── Base ───────────────────────────────────────────────── */
+body {
+  background-color: var(--ss-bg);
+  color: var(--ss-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-geist-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: var(--ss-scroll-thumb); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(128,128,128,0.35); }
+
+.dark-scroll { scrollbar-width: thin; scrollbar-color: var(--ss-scroll-thumb) transparent; }
+
+
+
+/* ─── sandia────────────────────────────────────── */
+
+@keyframes wiggle {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes juiceCurtainFall {
+  0% {
+    transform: translateY(0);
+  }
+  10% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(10vh);
+  }
+  65% {
+    transform: translateY(45vh);
+  }
+  100% {
+    transform: translateY(135vh);
+  }
+}
