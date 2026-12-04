@@ -12,14 +12,14 @@ export function getAccessProvisioningEmailHTML(params: {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Acceso a SandíaShake</title>
+  <title>Acceso a MUSADE</title>
 </head>
 <body style="margin:0;padding:0;background:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">
   <div style="max-width:600px;margin:0 auto;padding:20px;">
 
     <!-- Header -->
     <div style="background:#2b2b30;padding:28px;text-align:center;border-radius:8px 8px 0 0;">
-      <h1 style="margin:0;color:#3b5bb5;font-size:28px;">🍉 SandíaShake</h1>
+      <h1 style="margin:0;color:#3b5bb5;font-size:28px;">MUSADE</h1>
     </div>
 
     <!-- Body -->
@@ -27,7 +27,7 @@ export function getAccessProvisioningEmailHTML(params: {
       <h2 style="margin-top:0;color:#2b2b30;">Hola ${userName},</h2>
 
       <p style="color:#555;font-size:15px;line-height:1.6;">
-        Se ha habilitado acceso a tu cuenta en <strong>SandíaShake</strong>.
+        Se ha habilitado acceso a tu cuenta en <strong>MUSADE</strong>.
         Para ingresar, utiliza la siguiente contraseña temporal:
       </p>
 
@@ -58,14 +58,14 @@ export function getAccessProvisioningEmailHTML(params: {
                   padding:14px;border-radius:4px;">
         <p style="margin:0;color:#856404;font-size:13px;">
           <strong>⚠️ Seguridad:</strong> Esta contraseña es temporal y personal.
-          No la compartas con nadie. SandíaShake nunca te pedirá esta contraseña por otros medios.
+          No la compartas con nadie. MUSADE nunca te pedirá esta contraseña por otros medios.
         </p>
       </div>
     </div>
 
     <!-- Footer -->
     <div style="text-align:center;padding:18px;color:#999;font-size:12px;">
-      <p style="margin:4px 0;">SandíaShake · Sistema de Gestión</p>
+      <p style="margin:4px 0;">MUSADE · Sistema de Gestión</p>
       <p style="margin:4px 0;">Este es un correo automático, por favor no respondas.</p>
     </div>
 
@@ -85,7 +85,7 @@ export function getAccessProvisioningEmailText(params: {
   return `
 Hola ${userName},
 
-Se ha habilitado acceso a tu cuenta en SandíaShake.
+Se ha habilitado acceso a tu cuenta en MUSADE.
 
 Tu contraseña temporal es:
 ${tempPassword}
@@ -99,7 +99,7 @@ ${loginUrl}
 Esta contraseña es temporal y personal. No la compartas con nadie.
 
 ---
-SandíaShake · Sistema de Gestión
+MUSADE · Sistema de Gestión
 Este es un correo automático, por favor no respondas.
   `.trim();
 }

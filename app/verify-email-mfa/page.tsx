@@ -195,7 +195,7 @@ export default function VerifyEmailMFAPage() {
       </div>
 
       <footer className="py-4 text-center text-[11px] text-[var(--ss-text3)]">
-        © {new Date().getFullYear()} SandíaShake · Todos los derechos reservados
+        © {new Date().getFullYear()} MUSADE · Todos los derechos reservados
       </footer>
     </div>
   );

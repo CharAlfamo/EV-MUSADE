@@ -5,13 +5,13 @@ export function getMFACodeEmailHTML(code: string, userName: string) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Código de Verificación - SandíaShake</title>
+  <title>Código de Verificación - MUSADE</title>
 </head>
 <body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f5f5f5;">
   <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
     <!-- Header -->
     <div style="background-color: #2b2b30; padding: 30px; text-align: center; border-radius: 8px 8px 0 0;">
-      <h1 style="color: #3b5bb5; margin: 0; font-size: 28px;">🍉 SandíaShake</h1>
+      <h1 style="color: #3b5bb5; margin: 0; font-size: 28px;">MUSADE</h1>
     </div>
 
     <!-- Body -->
@@ -40,14 +40,14 @@ export function getMFACodeEmailHTML(code: string, userName: string) {
       <!-- Warning Box -->
       <div style="background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin-top: 30px; border-radius: 4px;">
         <p style="margin: 0; color: #856404; font-size: 13px;">
-          <strong>⚠️ Seguridad:</strong> Nunca compartas este código con nadie. SandíaShake nunca te pedirá este código por teléfono o mensaje.
+          <strong>⚠️ Seguridad:</strong> Nunca compartas este código con nadie. MUSADE nunca te pedirá este código por teléfono o mensaje.
         </p>
       </div>
     </div>
 
     <!-- Footer -->
     <div style="text-align: center; padding: 20px; color: #999; font-size: 12px;">
-      <p style="margin: 5px 0;">SandíaShake - Sistema de Gestión</p>
+      <p style="margin: 5px 0;">MUSADE - Sistema de Gestión</p>
       <p style="margin: 5px 0;">Este es un correo automático, por favor no respondas.</p>
     </div>
   </div>
@@ -60,7 +60,7 @@ export function getMFACodeEmailText(code: string, userName: string) {
   return `
 Hola ${userName},
 
-Alguien intentó iniciar sesión en tu cuenta de SandíaShake.
+Alguien intentó iniciar sesión en tu cuenta de MUSADE.
 
 Tu código de verificación es: ${code}
 
@@ -71,7 +71,7 @@ Si no intentaste iniciar sesión, ignora este correo o contacta a soporte.
 IMPORTANTE: Nunca compartas este código con nadie.
 
 ---
-SandíaShake - Sistema de Gestión
+MUSADE - Sistema de Gestión
 Este es un correo automático, por favor no respondas.
   `.trim();
 }

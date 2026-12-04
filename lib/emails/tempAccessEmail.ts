@@ -15,14 +15,14 @@ export function getTempAccessEmailHTML({
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Acceso temporal - SandíaShake</title>
+  <title>Acceso temporal - MUSADE</title>
 </head>
 <body style="margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background-color:#f5f5f5;">
   <div style="max-width:600px;margin:0 auto;padding:20px;">
 
     <!-- Header -->
     <div style="background-color:#2b2b30;padding:30px;text-align:center;border-radius:8px 8px 0 0;">
-      <h1 style="color:#3b5bb5;margin:0;font-size:28px;">🍉 SandíaShake</h1>
+      <h1 style="color:#3b5bb5;margin:0;font-size:28px;">MUSADE</h1>
     </div>
 
     <!-- Body -->
@@ -30,7 +30,7 @@ export function getTempAccessEmailHTML({
       <h2 style="color:#2b2b30;margin-top:0;">Hola ${userName},</h2>
 
       <p style="color:#666;font-size:16px;line-height:1.6;">
-        Hemos generado un <strong>acceso temporal</strong> para que puedas ingresar a tu cuenta de SandíaShake.
+        Hemos generado un <strong>acceso temporal</strong> para que puedas ingresar a tu cuenta de MUSADE.
       </p>
 
       <!-- Password Box -->
@@ -62,7 +62,7 @@ export function getTempAccessEmailHTML({
 
     <!-- Footer -->
     <div style="text-align:center;padding:20px;color:#999;font-size:12px;">
-      <p style="margin:5px 0;">SandíaShake - Sistema de Gestión</p>
+      <p style="margin:5px 0;">MUSADE - Sistema de Gestión</p>
       <p style="margin:5px 0;">Este es un correo automático, por favor no respondas.</p>
     </div>
   </div>
@@ -79,7 +79,7 @@ export function getTempAccessEmailText({
   return `
 Hola ${userName},
 
-Hemos generado un acceso temporal para tu cuenta de SandíaShake.
+Hemos generado un acceso temporal para tu cuenta de MUSADE.
 
 Contraseña temporal:
 ${tempPassword}
@@ -92,7 +92,7 @@ ${loginUrl}
 ⚠️ Seguridad: No compartas esta contraseña con nadie.
 
 ---
-SandíaShake - Sistema de Gestión
+MUSADE - Sistema de Gestión
 Este es un correo automático, por favor no respondas.
   `.trim();
 }

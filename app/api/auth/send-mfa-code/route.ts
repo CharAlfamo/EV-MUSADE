@@ -110,7 +110,7 @@ export async function POST() {
     }
 
     const { error: emailError } = await resend.emails.send({
-      from: "MUSADE <noreply@thegreatestdev.org>",
+      from: process.env.CORREO_REMITENTE ?? "MUSADE <noreply@thegreatestdev.org>",
       to: perfil.correo,
       subject: `Tu código de verificación es ${code}`,
       html: getMFACodeEmailHTML(code, perfil.nombre),
