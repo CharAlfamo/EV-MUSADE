@@ -56,6 +56,23 @@ export async function POST() {
 
     const resend = new Resend(resendApiKey);
 
+    // Si se envió un código hace menos de un minuto, no mandar otro.
+    const { data: reciente } = await admin
+      .from("mfa_email_codes")
+      .select("id")
+      .eq("user_id", user.id)
+      .eq("used", false)
+      .gt("created_at", new Date(Date.now() - 60 * 1000).toISOString())
+      .limit(1)
+      .maybeSingle();
+
+    if (reciente) {
+      return NextResponse.json({
+        success: true,
+        message: "Ya te enviamos un código. Revisa tu correo.",
+      });
+    }
+
     // Invalidar códigos anteriores que todavía no se han usado.
     const { error: invalidateError } = await admin
       .from("mfa_email_codes")

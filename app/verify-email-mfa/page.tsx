@@ -64,7 +64,7 @@ export default function VerifyEmailMFAPage() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Código incorrecto");
       localStorage.setItem("rol", data.rol);
-      router.push("/dashboard");
+      window.location.assign("/dashboard");
     } catch (err: any) {
       setError(err.message);
     } finally {

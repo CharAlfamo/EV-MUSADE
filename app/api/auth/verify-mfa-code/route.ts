@@ -1,4 +1,9 @@
 import { NextResponse } from "next/server";
+import {
+  MFA_COOKIE,
+  MFA_DURACION_SEGUNDOS,
+  crearCookieMfa,
+} from "@/lib/auth/mfa";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { createSupabaseAdmin } from "@/lib/supabase/admin";
 
@@ -26,12 +31,11 @@ export async function POST(req: Request) {
       );
     }
 
-    // Find valid code for this user
+    // Último código vigente del usuario
     const { data: codeRecord, error: fetchError } = await admin
       .from("mfa_email_codes")
-      .select("*")
+      .select("id, code, attempts")
       .eq("user_id", user.id)
-      .eq("code", code)
       .eq("used", false)
       .gt("expires_at", new Date().toISOString())
       .order("created_at", { ascending: false })
@@ -39,44 +43,37 @@ export async function POST(req: Request) {
       .maybeSingle();
 
     if (fetchError) {
-      console.error("Error fetching MFA code:", fetchError);
+      console.error("Error fetching MFA code:", fetchError.message);
       return NextResponse.json(
         { error: "Error al verificar código" },
         { status: 500 }
       );
     }
 
-    // Check if code exists and is valid
     if (!codeRecord) {
-      // Increment failed attempts for active codes
-      const { data: activeCodes } = await admin
-        .from("mfa_email_codes")
-        .select("id, attempts")
-        .eq("user_id", user.id)
-        .eq("used", false)
-        .gt("expires_at", new Date().toISOString())
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
-
-      if (activeCodes) {
-        await admin
-          .from("mfa_email_codes")
-          .update({ attempts: (activeCodes.attempts || 0) + 1 })
-          .eq("id", activeCodes.id);
-      }
-
       return NextResponse.json(
-        { error: "Código incorrecto o expirado" },
+        { error: "El código venció. Solicita uno nuevo." },
         { status: 400 }
       );
     }
 
-    // Check max attempts (prevent brute force)
+    // Límite de intentos (evita adivinar el código)
     if (codeRecord.attempts >= 5) {
       return NextResponse.json(
         { error: "Demasiados intentos. Solicita un nuevo código." },
         { status: 429 }
+      );
+    }
+
+    if (codeRecord.code !== code) {
+      await admin
+        .from("mfa_email_codes")
+        .update({ attempts: codeRecord.attempts + 1 })
+        .eq("id", codeRecord.id);
+
+      return NextResponse.json(
+        { error: "Código incorrecto" },
+        { status: 400 }
       );
     }
 
@@ -106,12 +103,22 @@ export async function POST(req: Request) {
       message: "Verificación exitosa",
     });
 
-    // Set a 24-hour MFA session cookie so the user won't be asked again
-    res.cookies.set("ss_mfa_ok", user.id, {
+    const valor = crearCookieMfa(user.id);
+
+    if (!valor) {
+      console.error("Falta MFA_SECRET (mínimo 32 caracteres).");
+      return NextResponse.json(
+        { error: "La verificación no está configurada." },
+        { status: 503 }
+      );
+    }
+
+    res.cookies.set(MFA_COOKIE, valor, {
       httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       path: "/",
-      maxAge: 60 * 60 * 24, // 24 hours
+      maxAge: MFA_DURACION_SEGUNDOS,
     });
 
     return res;
