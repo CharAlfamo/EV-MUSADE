@@ -18,7 +18,8 @@ export type RolUsuario =
   | "PERSONAL_ADMINISTRATIVO"
   | "PSICOLOGIA"
   | "CONTABILIDAD"
-  | "USUARIO_INVITADO";
+  | "USUARIO_INVITADO"
+  | "SIN_ROL";
 
 export type EstadoUsuario = "ACTIVO" | "INACTIVO";
 
@@ -42,11 +43,11 @@ const rolesPermitidos: RolUsuario[] = [
   "USUARIO_INVITADO"
 ];
 
-function rolDbToUi(rol: string): RolUsuario {
-  if (!rolesPermitidos.includes(rol as RolUsuario)) {
-    throw new Error(`Rol de usuario no reconocido: ${rol}`);
-  }
-  return rol as RolUsuario;
+function rolDbToUi(rol: string | null): RolUsuario {
+  // Un usuario sin rol válido no debe impedir que se muestre la lista.
+  return rolesPermitidos.includes(rol as RolUsuario)
+    ? (rol as RolUsuario)
+    : "SIN_ROL";
 }
 
 function estadoDbToUi(estado: string): EstadoUsuario {
@@ -72,7 +73,8 @@ function RolBadge({ rol }: { rol: RolUsuario }) {
     PERSONAL_ADMINISTRATIVO: "Personal administrativo",
     PSICOLOGIA: "Psicología",
     CONTABILIDAD: "Contabilidad",
-    USUARIO_INVITADO: "Usuario invitado"
+    USUARIO_INVITADO: "Usuario invitado",
+    SIN_ROL: "Sin rol"
   };
 
   const cls =
@@ -122,7 +124,10 @@ export default function ConfiguracionPage() {
         rol: rolDbToUi(u.rol),
         estado: estadoDbToUi(u.estado)
       })));
-    } catch { setUsersErr("Error cargando usuarios."); }
+    } catch (error) {
+      console.error("Error cargando usuarios:", error);
+      setUsersErr("Error cargando usuarios.");
+    }
     finally { setLoadingUsers(false); }
   }
   useEffect(() => { cargarUsuarios(); }, []);
@@ -363,6 +368,7 @@ export default function ConfiguracionPage() {
                 <div className="space-y-1.5">
                   <label className="text-xs font-medium text-[var(--ss-text2)] block">Rol</label>
                   <select value={editingUser.rol} onChange={e => setEditingUser(p => p ? { ...p, rol: e.target.value as RolUsuario } : p)} className={inputCls}>
+                    <option value="SIN_ROL" disabled>Sin rol (elegí uno)</option>
                     <option value="ADMINISTRADORA">Administradora</option>
                     <option value="PERSONAL_ADMINISTRATIVO">Personal administrativo</option>
                     <option value="PSICOLOGIA">Psicología</option>
