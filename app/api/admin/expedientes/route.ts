@@ -1,81 +1,17 @@
 import { NextResponse } from "next/server";
-import { createSupabaseServer } from "@/lib/supabase/server";
+import { requireRole } from "@/lib/auth/requireRole";
 import { createSupabaseAdmin } from "@/lib/supabase/admin";
 
-async function requireAdmin() {
-  const supabase = await createSupabaseServer();
-
-  const { data: userData, error: authErr } =
-    await supabase.auth.getUser();
-
-  const user = userData?.user;
-
-  if (authErr) {
-    return {
-      error: NextResponse.json(
-        { error: authErr.message },
-        { status: 401 }
-      ),
-    };
-  }
-
-  if (!user) {
-    return {
-      error: NextResponse.json(
-        { error: "No autenticado" },
-        { status: 401 }
-      ),
-    };
-  }
-
-  const { data: perfil, error: perfilErr } = await supabase
-    .from("usuarios")
-    .select("rol, estado, id_usuario")
-    .eq("auth_user_id", user.id)
-    .maybeSingle();
-
-  if (perfilErr) {
-    return {
-      error: NextResponse.json(
-        { error: perfilErr.message },
-        { status: 500 }
-      ),
-    };
-  }
-
-  if (!perfil) {
-    return {
-      error: NextResponse.json(
-        { error: "Sin perfil" },
-        { status: 403 }
-      ),
-    };
-  }
-
-  if (perfil.estado !== "ACTIVO") {
-    return {
-      error: NextResponse.json(
-        { error: "Usuario inactivo" },
-        { status: 403 }
-      ),
-    };
-  }
-
-  if (perfil.rol !== "ADMINISTRADORA") {
-    return {
-      error: NextResponse.json(
-        { error: "Sin permisos" },
-        { status: 403 }
-      ),
-    };
-  }
-
-  return { perfil };
-}
+// Contabilidad y usuarios invitados no tienen acceso a expedientes.
+const ROLES_EXPEDIENTES = [
+  "ADMINISTRADORA",
+  "PERSONAL_ADMINISTRATIVO",
+  "PSICOLOGIA",
+] as const;
 
 export async function GET() {
   try {
-    const { error } = await requireAdmin();
+    const { error } = await requireRole(ROLES_EXPEDIENTES);
 
     if (error) return error;
 
@@ -112,7 +48,7 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
-    const { error } = await requireAdmin();
+    const { perfil, error } = await requireRole(ROLES_EXPEDIENTES);
 
     if (error) return error;
 
@@ -147,6 +83,8 @@ export async function POST(req: Request) {
         nombre,
         primer_apellido,
         fecha_nacimiento,
+        creado_por: perfil!.id_usuario,
+        actualizado_por: perfil!.id_usuario,
       })
       .select("*")
       .single();

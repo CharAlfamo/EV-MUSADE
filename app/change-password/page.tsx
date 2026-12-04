@@ -43,11 +43,13 @@ export default function ChangePasswordPage() {
       return;
     }
 
-    const { data: auth } = await supabase.auth.getUser();
-    await supabase
-      .from("usuarios")
-      .update({ must_change_password: false, temp_password_hash: null })
-      .eq("auth_user_id", auth.user?.id);
+    // Quita el cambio obligatorio desde el servidor.
+    const res = await fetch("/api/auth/finalize-password-change", { method: "POST" });
+    if (!res.ok) {
+      setError("La contraseña cambió, pero no se pudo actualizar tu perfil.");
+      setSaving(false);
+      return;
+    }
 
     setOk(true);
     setTimeout(() => router.replace("/dashboard"), 1500);
