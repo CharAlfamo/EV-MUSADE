@@ -1,5 +1,12 @@
 import { NextResponse } from "next/server";
 import { requireRole } from "@/lib/auth/requireRole";
+import {
+  CAMPOS_OBLIGATORIOS,
+  CAMPOS_OPCIONALES,
+  PROVINCIAS,
+  calcularEdad,
+  normalizarIdentificacion,
+} from "@/lib/expedientes/campos";
 import { createSupabaseAdmin } from "@/lib/supabase/admin";
 
 // Contabilidad y usuarios invitados no tienen acceso a expedientes.
@@ -19,9 +26,11 @@ export async function GET() {
 
     const { data, error: queryError } = await admin
       .from("expedientes")
-      .select("*")
-      .order("creado_en", { ascending: false })
-      .limit(50);
+      // El listado solo necesita los datos para identificar cada expediente.
+      .select(
+        "id_expediente, identificacion, nombre, primer_apellido, segundo_apellido, fecha_nacimiento, provincia, canton, creado_en"
+      )
+      .order("creado_en", { ascending: false });
 
     if (queryError) {
       console.error("Error al consultar expedientes:", queryError);
@@ -53,18 +62,18 @@ export async function POST(req: Request) {
     if (error) return error;
 
     const body = await req.json();
+    const texto = (campo: string) => String(body?.[campo] ?? "").trim();
 
-    const identificacion = String(body.identificacion ?? "").trim();
-    const nombre = String(body.nombre ?? "").trim();
-    const primer_apellido = String(body.primer_apellido ?? "").trim();
-    const fecha_nacimiento = String(body.fecha_nacimiento ?? "").trim();
+    const registro: Record<string, string | boolean | number | null> = {};
 
-    if (
-      !identificacion ||
-      !nombre ||
-      !primer_apellido ||
-      !fecha_nacimiento
-    ) {
+    for (const campo of CAMPOS_OBLIGATORIOS) registro[campo] = texto(campo);
+    for (const campo of CAMPOS_OPCIONALES) registro[campo] = texto(campo) || null;
+
+    registro.identificacion = normalizarIdentificacion(texto("identificacion"));
+    registro.ayuda_imas =
+      typeof body?.ayuda_imas === "boolean" ? body.ayuda_imas : null;
+
+    if (CAMPOS_OBLIGATORIOS.some((campo) => !registro[campo])) {
       return NextResponse.json(
         {
           error:
@@ -74,18 +83,30 @@ export async function POST(req: Request) {
       );
     }
 
+    const fecha = texto("fecha_nacimiento");
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || calcularEdad(fecha) === null) {
+      return NextResponse.json(
+        { error: "La fecha de nacimiento no es válida" },
+        { status: 400 }
+      );
+    }
+
+    if (
+      registro.provincia &&
+      !(PROVINCIAS as readonly string[]).includes(String(registro.provincia))
+    ) {
+      return NextResponse.json({ error: "Provincia no válida" }, { status: 400 });
+    }
+
+    registro.creado_por = perfil!.id_usuario;
+    registro.actualizado_por = perfil!.id_usuario;
+
     const admin = createSupabaseAdmin();
 
     const { data, error: insertError } = await admin
       .from("expedientes")
-      .insert({
-        identificacion,
-        nombre,
-        primer_apellido,
-        fecha_nacimiento,
-        creado_por: perfil!.id_usuario,
-        actualizado_por: perfil!.id_usuario,
-      })
+      .insert(registro)
       .select("*")
       .single();
 
@@ -103,6 +124,20 @@ export async function POST(req: Request) {
         { error: "No se pudo crear el expediente" },
         { status: 500 }
       );
+    }
+
+    const { error: bitacoraError } = await admin
+      .from("bitacora_acciones")
+      .insert({
+        id_usuario: perfil!.id_usuario,
+        tabla_afectada: "expedientes",
+        id_registro: String(data.id_expediente),
+        accion: "CREATE",
+        datos_despues: data,
+      });
+
+    if (bitacoraError) {
+      console.error("No se pudo registrar en bitácora:", bitacoraError.message);
     }
 
     return NextResponse.json({ expediente: data }, { status: 201 });
