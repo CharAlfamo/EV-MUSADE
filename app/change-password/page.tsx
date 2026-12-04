@@ -56,7 +56,7 @@ export default function ChangePasswordPage() {
   const inputCls =
     "w-full rounded-xl px-4 py-3 text-sm bg-[var(--ss-input)] text-[var(--ss-text)] " +
     "border border-[var(--ss-border)] outline-none placeholder:text-[var(--ss-text3)] " +
-    "focus:border-[#6cbe45]/60 focus:ring-2 focus:ring-[#6cbe45]/20 transition";
+    "focus:border-[#3b5bb5]/60 focus:ring-2 focus:ring-[#3b5bb5]/20 transition";
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--ss-bg)]">
@@ -131,21 +131,21 @@ export default function ChangePasswordPage() {
               </div>
 
               {error && (
-                <div className="rounded-xl bg-[#ee2346]/10 border border-[#ee2346]/20 px-4 py-3">
-                  <p className="text-xs text-[#ee2346] text-center">{error}</p>
+                <div className="rounded-xl bg-[#c8102e]/10 border border-[#c8102e]/20 px-4 py-3">
+                  <p className="text-xs text-[#c8102e] text-center">{error}</p>
                 </div>
               )}
 
               {ok && (
-                <div className="rounded-xl bg-[#6cbe45]/10 border border-[#6cbe45]/20 px-4 py-3">
-                  <p className="text-xs text-[#6cbe45] text-center">Contraseña actualizada. Redirigiendo…</p>
+                <div className="rounded-xl bg-[#3b5bb5]/10 border border-[#3b5bb5]/20 px-4 py-3">
+                  <p className="text-xs text-[var(--musade-azul-texto)] text-center">Contraseña actualizada. Redirigiendo…</p>
                 </div>
               )}
 
               <button
                 type="submit"
                 disabled={saving || ok}
-                className="w-full rounded-xl bg-[#6cbe45] hover:bg-[#5aa63d] disabled:opacity-60 text-white py-3 text-sm font-semibold transition-all duration-150 shadow-sm"
+                className="w-full rounded-xl bg-[#24396f] hover:bg-[#1b2c57] disabled:opacity-60 text-white py-3 text-sm font-semibold transition-all duration-150 shadow-sm"
               >
                 {saving ? "Guardando…" : "Guardar contraseña"}
               </button>

@@ -383,10 +383,10 @@ export default function DashboardPage() {
                 style={{
                   minHeight: "90px",
                   borderColor: estaSeleccionada
-                    ? "#C83E58"
+                    ? "#c8102e"
                     : "var(--ss-border)",
                   backgroundColor: estaSeleccionada
-                    ? "rgba(200, 62, 88, 0.13)"
+                    ? "rgba(200, 16, 46, 0.13)"
                     : !esMesActual
                       ? "var(--ss-bg)"
                       : "transparent",
@@ -399,13 +399,13 @@ export default function DashboardPage() {
                   style={{
                     backgroundColor:
                       esHoy && !estaSeleccionada
-                        ? "#C83E58"
+                        ? "#c8102e"
                         : "transparent",
 
                     color: !esMesActual
                       ? "#9CA3AF"
                       : estaSeleccionada
-                        ? "#A82F49"
+                        ? "#a50d26"
                         : esHoy
                           ? "#FFFFFF"
                           : "var(--ss-text)",
@@ -425,7 +425,7 @@ export default function DashboardPage() {
                       style={{
                         width: "7px",
                         height: "7px",
-                        backgroundColor: "#C83E58",
+                        backgroundColor: "#c8102e",
                       }}
                     />
                   </div>

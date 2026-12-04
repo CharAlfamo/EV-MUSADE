@@ -69,7 +69,7 @@ export default function SignUpPage() {
   const inputCls =
     "w-full rounded-xl px-4 py-3 text-sm bg-[var(--ss-input)] text-[var(--ss-text)] " +
     "border border-[var(--ss-border)] outline-none placeholder:text-[var(--ss-text3)] " +
-    "focus:border-[#263f7a]/60 focus:ring-2 focus:ring-[#263f7a]/20 transition";
+    "focus:border-[#24396f]/60 focus:ring-2 focus:ring-[#24396f]/20 transition";
 
   const themeToggle = (
     <button
@@ -99,8 +99,8 @@ export default function SignUpPage() {
             </div>
             <div className="rounded-2xl bg-[var(--ss-surface)] border border-[var(--ss-border)] shadow-sm p-7 text-center space-y-5">
               <div className="flex justify-center">
-                <div className="w-16 h-16 rounded-full bg-[#263f7a]/15 border border-[#263f7a]/30 flex items-center justify-center">
-                  <CheckCircle size={28} className="text-[#263f7a]" />
+                <div className="w-16 h-16 rounded-full bg-[#24396f]/15 border border-[#24396f]/30 flex items-center justify-center">
+                  <CheckCircle size={28} className="text-[var(--musade-azul-texto)]" />
                 </div>
               </div>
               <div className="space-y-1.5">
@@ -118,7 +118,7 @@ export default function SignUpPage() {
               </div>
               <button
                 onClick={() => router.push("/auth")}
-                className="w-full rounded-xl bg-[#263f7a] hover:bg-[#1d3263] text-white py-3 text-sm font-semibold transition-all duration-150 shadow-sm"
+                className="w-full rounded-xl bg-[#24396f] hover:bg-[#1b2c57] text-white py-3 text-sm font-semibold transition-all duration-150 shadow-sm"
               >
                 Ir a iniciar sesión
               </button>
@@ -226,8 +226,8 @@ export default function SignUpPage() {
 
               {/* Error */}
               {error && (
-                <div className="rounded-xl bg-[#ee2346]/10 border border-[#ee2346]/20 px-4 py-3">
-                  <p className="text-xs text-[#ee2346] text-center">{error}</p>
+                <div className="rounded-xl bg-[#c8102e]/10 border border-[#c8102e]/20 px-4 py-3">
+                  <p className="text-xs text-[#c8102e] text-center">{error}</p>
                 </div>
               )}
 
@@ -235,7 +235,7 @@ export default function SignUpPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-[#263f7a] hover:bg-[#1d3263] disabled:opacity-60 text-white py-3 text-sm font-semibold transition-all duration-150 shadow-sm"
+                className="w-full rounded-xl bg-[#24396f] hover:bg-[#1b2c57] disabled:opacity-60 text-white py-3 text-sm font-semibold transition-all duration-150 shadow-sm"
               >
                 {loading ? "Creando cuenta…" : "Crear cuenta"}
               </button>

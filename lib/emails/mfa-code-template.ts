@@ -11,7 +11,7 @@ export function getMFACodeEmailHTML(code: string, userName: string) {
   <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
     <!-- Header -->
     <div style="background-color: #2b2b30; padding: 30px; text-align: center; border-radius: 8px 8px 0 0;">
-      <h1 style="color: #6cbe45; margin: 0; font-size: 28px;">🍉 SandíaShake</h1>
+      <h1 style="color: #3b5bb5; margin: 0; font-size: 28px;">🍉 SandíaShake</h1>
     </div>
 
     <!-- Body -->
@@ -23,7 +23,7 @@ export function getMFACodeEmailHTML(code: string, userName: string) {
       </p>
 
       <!-- Code Box -->
-      <div style="background-color: #f8f8f8; border: 2px dashed #6cbe45; border-radius: 8px; padding: 30px; text-align: center; margin: 30px 0;">
+      <div style="background-color: #f8f8f8; border: 2px dashed #3b5bb5; border-radius: 8px; padding: 30px; text-align: center; margin: 30px 0;">
         <div style="font-size: 42px; font-weight: bold; letter-spacing: 8px; color: #2b2b30; font-family: 'Courier New', monospace;">
           ${code}
         </div>

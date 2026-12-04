@@ -60,7 +60,7 @@ function safeJson(text: string) {
 const inputCls =
   "w-full rounded-xl px-3 py-2.5 text-sm bg-[var(--ss-input)] text-[var(--ss-text)] " +
   "border border-[var(--ss-border)] outline-none " +
-  "focus:ring-2 focus:ring-[#6cbe45]/25 focus:border-[#6cbe45]/60 transition";
+  "focus:ring-2 focus:ring-[#3b5bb5]/25 focus:border-[#3b5bb5]/60 transition";
 
 const cardCls =
   "rounded-2xl bg-[var(--ss-surface)] border border-[var(--ss-border)] shadow-sm";
@@ -77,10 +77,10 @@ function RolBadge({ rol }: { rol: RolUsuario }) {
 
   const cls =
     rol === "ADMINISTRADORA"
-      ? "bg-[#ee2346]/15 text-[#ee2346] border-[#ee2346]/30"
+      ? "bg-[#c8102e]/15 text-[#c8102e] border-[#c8102e]/30"
       : rol === "USUARIO_INVITADO"
-      ? "bg-[#6cbe45]/15 text-[#6cbe45] border-[#6cbe45]/30"
-      : "bg-[#7dd3fc]/15 text-[#0ea5e9] dark:text-[#7dd3fc] border-[#7dd3fc]/30";
+      ? "bg-[#3b5bb5]/15 text-[var(--musade-azul-texto)] border-[#3b5bb5]/30"
+      : "bg-[#3b5bb5]/15 text-[var(--musade-azul-texto)] border-[#3b5bb5]/30";
 
   return (
     <span className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium border ${cls}`}>
@@ -214,7 +214,7 @@ export default function ConfiguracionPage() {
             onClick={() => setActiveTab(t.id)}
             className={`px-4 py-2.5 text-sm font-medium whitespace-nowrap transition border-b-2 -mb-px ${
               activeTab === t.id
-                ? "border-[#ee2346] text-[var(--ss-text)]"
+                ? "border-[#c8102e] text-[var(--ss-text)]"
                 : "border-transparent text-[var(--ss-text3)] hover:text-[var(--ss-text2)]"
             }`}
           >
@@ -232,7 +232,7 @@ export default function ConfiguracionPage() {
           <div className="flex items-center justify-between mb-5 gap-3">
             <div>
               <h2 className="text-base font-semibold text-[var(--ss-text)] flex items-center gap-2">
-                <Users size={16} className="text-[#7dd3fc]" /> Gestión de usuarios
+                <Users size={16} className="text-[var(--musade-azul-texto)]" /> Gestión de usuarios
               </h2>
               <p className="text-[11px] text-[var(--ss-text3)] mt-0.5">Personal de MUSADE y usuarios invitados.</p>
             </div>
@@ -244,7 +244,7 @@ export default function ConfiguracionPage() {
                 type="button"
                 disabled
                 title="La creación de usuarios se habilitará cuando esté listo el flujo seguro de alta."
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#ee2346] px-3 py-2 text-xs font-semibold text-white opacity-50 cursor-not-allowed"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#c8102e] px-3 py-2 text-xs font-semibold text-white opacity-50 cursor-not-allowed"
               >
                 Nuevo usuario (próximamente)
               </button>
@@ -252,7 +252,7 @@ export default function ConfiguracionPage() {
           </div>
 
           {usersErr && (
-            <div className="rounded-xl bg-[#ee2346]/10 border border-[#ee2346]/25 px-4 py-2.5 text-xs text-[#ee2346] mb-4 flex items-center justify-between gap-3">
+            <div className="rounded-xl bg-[#c8102e]/10 border border-[#c8102e]/25 px-4 py-2.5 text-xs text-[#c8102e] mb-4 flex items-center justify-between gap-3">
               <span>{usersErr}</span>
               {noAuth && <button type="button" onClick={() => router.push("/auth")} className="shrink-0 underline underline-offset-2">Iniciar sesión</button>}
             </div>
@@ -297,7 +297,7 @@ export default function ConfiguracionPage() {
                     <td className="px-4 py-3 text-[var(--ss-text2)] whitespace-nowrap">{u.correo}</td>
                     <td className="px-4 py-3 whitespace-nowrap"><RolBadge rol={u.rol} /></td>
                     <td className="px-4 py-3 whitespace-nowrap">
-                      <span className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium border ${u.estado === "ACTIVO" ? "bg-[#6cbe45]/15 text-[#6cbe45] border-[#6cbe45]/30" : "bg-[#ee2346]/15 text-[#ee2346] border-[#ee2346]/30"}`}>
+                      <span className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium border ${u.estado === "ACTIVO" ? "bg-[#3b5bb5]/15 text-[var(--musade-azul-texto)] border-[#3b5bb5]/30" : "bg-[#c8102e]/15 text-[#c8102e] border-[#c8102e]/30"}`}>
                         {u.estado === "ACTIVO" ? "Activo" : "Inactivo"}
                       </span>
                     </td>
@@ -310,7 +310,7 @@ export default function ConfiguracionPage() {
                           type="button"
                           onClick={() => softDeleteUser(u.id)}
                           disabled={u.estado !== "ACTIVO"}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#ee2346]/30 bg-[#ee2346]/10 px-2.5 py-1.5 text-xs text-[#ee2346] hover:bg-[#ee2346]/20 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#ee2346]/10"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#c8102e]/30 bg-[#c8102e]/10 px-2.5 py-1.5 text-xs text-[#c8102e] hover:bg-[#c8102e]/20 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#c8102e]/10"
                         >
                           <Trash2 size={12} /> Desactivar
                         </button>
@@ -342,7 +342,7 @@ export default function ConfiguracionPage() {
             </div>
             <div className="p-5 space-y-4">
               {userModalError && (
-                <p className="text-sm text-[#ee2346] bg-[#ee2346]/10 border border-[#ee2346]/30 rounded-md px-3 py-2">
+                <p className="text-sm text-[#c8102e] bg-[#c8102e]/10 border border-[#c8102e]/30 rounded-md px-3 py-2">
                   {userModalError}
                 </p>
               )}
@@ -380,11 +380,11 @@ export default function ConfiguracionPage() {
               </div>
               <div className="flex justify-end gap-2 pt-2 border-t border-[var(--ss-border)]">
                 {editingUser.estado === "ACTIVO" && (
-                  <button type="button" onClick={() => softDeleteUser(editingUser.id)} className="inline-flex items-center gap-1.5 rounded-xl border border-[#ee2346]/35 bg-[#ee2346]/10 px-3 py-2 text-sm font-semibold text-[#ee2346] hover:bg-[#ee2346]/15 transition">
+                  <button type="button" onClick={() => softDeleteUser(editingUser.id)} className="inline-flex items-center gap-1.5 rounded-xl border border-[#c8102e]/35 bg-[#c8102e]/10 px-3 py-2 text-sm font-semibold text-[#c8102e] hover:bg-[#c8102e]/15 transition">
                     <Trash2 size={14} /> Desactivar
                   </button>
                 )}
-                <button type="button" onClick={() => saveUser(editingUser)} className="inline-flex items-center gap-1.5 rounded-xl bg-[#6cbe45] hover:bg-[#5aa63d] px-4 py-2 text-sm font-semibold text-white transition">
+                <button type="button" onClick={() => saveUser(editingUser)} className="inline-flex items-center gap-1.5 rounded-xl bg-[#24396f] hover:bg-[#1b2c57] px-4 py-2 text-sm font-semibold text-white transition">
                   Guardar
                 </button>
               </div>

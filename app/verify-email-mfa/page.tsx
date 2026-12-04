@@ -106,7 +106,7 @@ export default function VerifyEmailMFAPage() {
             {!codeSent ? (
               /* Sending state */
               <div className="flex flex-col items-center gap-4 py-6">
-                <div className="w-10 h-10 rounded-full border-2 border-[#6cbe45] border-t-transparent animate-spin" />
+                <div className="w-10 h-10 rounded-full border-2 border-[#3b5bb5] border-t-transparent animate-spin" />
                 <p className="text-sm text-[var(--ss-text2)]">Enviando código…</p>
               </div>
             ) : (
@@ -121,7 +121,7 @@ export default function VerifyEmailMFAPage() {
                     onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
                     maxLength={6}
                     autoFocus
-                    className="w-full rounded-xl bg-[var(--ss-input)] border border-[var(--ss-border)] text-[var(--ss-text)] text-center text-3xl font-mono tracking-[0.4em] py-4 outline-none focus:border-[#6cbe45]/60 focus:ring-2 focus:ring-[#6cbe45]/20 transition placeholder:text-[var(--ss-text3)] placeholder:tracking-widest"
+                    className="w-full rounded-xl bg-[var(--ss-input)] border border-[var(--ss-border)] text-[var(--ss-text)] text-center text-3xl font-mono tracking-[0.4em] py-4 outline-none focus:border-[#3b5bb5]/60 focus:ring-2 focus:ring-[#3b5bb5]/20 transition placeholder:text-[var(--ss-text3)] placeholder:tracking-widest"
                   />
                 </div>
 
@@ -132,7 +132,7 @@ export default function VerifyEmailMFAPage() {
                       className="h-full rounded-full transition-all duration-1000 ease-linear"
                       style={{
                         width: `${progress}%`,
-                        backgroundColor: timeLeft > 120 ? "#6cbe45" : timeLeft > 30 ? "#f1c232" : "#ee2346",
+                        backgroundColor: timeLeft > 120 ? "#3b5bb5" : timeLeft > 30 ? "#f1c232" : "#c8102e",
                       }}
                     />
                   </div>
@@ -144,14 +144,14 @@ export default function VerifyEmailMFAPage() {
                       </span>
                     </p>
                   ) : (
-                    <p className="text-xs text-center text-[#ee2346]">El código expiró. Solicitá uno nuevo.</p>
+                    <p className="text-xs text-center text-[#c8102e]">El código expiró. Solicitá uno nuevo.</p>
                   )}
                 </div>
 
                 {/* Error */}
                 {error && (
-                  <div className="rounded-xl bg-[#ee2346]/10 border border-[#ee2346]/20 px-4 py-3">
-                    <p className="text-xs text-[#ee2346] text-center">{error}</p>
+                  <div className="rounded-xl bg-[#c8102e]/10 border border-[#c8102e]/20 px-4 py-3">
+                    <p className="text-xs text-[#c8102e] text-center">{error}</p>
                   </div>
                 )}
 
@@ -159,7 +159,7 @@ export default function VerifyEmailMFAPage() {
                 <button
                   type="submit"
                   disabled={loading || code.length !== 6 || timeLeft <= 0}
-                  className="w-full rounded-xl bg-[#6cbe45] hover:bg-[#5aa63d] disabled:opacity-50 disabled:cursor-not-allowed text-white py-3 text-sm font-semibold transition-all duration-150 shadow-sm"
+                  className="w-full rounded-xl bg-[#24396f] hover:bg-[#1b2c57] disabled:opacity-50 disabled:cursor-not-allowed text-white py-3 text-sm font-semibold transition-all duration-150 shadow-sm"
                 >
                   {loading ? "Verificando…" : "Verificar código"}
                 </button>

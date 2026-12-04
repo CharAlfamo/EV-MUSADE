@@ -129,7 +129,7 @@ export default function AuthPage() {
   const inputCls =
     "w-full rounded-xl px-4 py-3 text-sm bg-[var(--ss-input)] text-[var(--ss-text)] " +
     "border border-[var(--ss-border)] outline-none placeholder:text-[var(--ss-text3)] " +
-    "focus:border-[#263f7a]/60 focus:ring-2 focus:ring-[#263f7a]/20 transition";
+    "focus:border-[#24396f]/60 focus:ring-2 focus:ring-[#24396f]/20 transition";
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--ss-bg)]">
@@ -250,8 +250,8 @@ export default function AuthPage() {
 
               {/* Mensaje de error */}
               {error && (
-                <div className="rounded-xl bg-[#ee2346]/10 border border-[#ee2346]/20 px-4 py-3">
-                  <p className="text-xs text-[#ee2346] text-center">
+                <div className="rounded-xl bg-[#c8102e]/10 border border-[#c8102e]/20 px-4 py-3">
+                  <p className="text-xs text-[#c8102e] text-center">
                     {error}
                   </p>
                 </div>
@@ -261,7 +261,7 @@ export default function AuthPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-[#263f7a] hover:bg-[#1d3263] disabled:opacity-60 text-white py-3 text-sm font-semibold transition-all duration-150 shadow-sm"
+                className="w-full rounded-xl bg-[#24396f] hover:bg-[#1b2c57] disabled:opacity-60 text-white py-3 text-sm font-semibold transition-all duration-150 shadow-sm"
               >
                 {loading ? "Entrando…" : "Entrar"}
               </button>

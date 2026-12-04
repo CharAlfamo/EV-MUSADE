@@ -78,7 +78,7 @@ export default function ForcePasswordChangePage() {
         <button
           disabled={loading}
           onClick={save}
-          className="w-full bg-[#6cbe45] text-black py-2 rounded-md font-semibold"
+          className="w-full bg-[#24396f] text-black py-2 rounded-md font-semibold"
         >
           {loading ? "Guardando..." : "Guardar contraseña"}
         </button>

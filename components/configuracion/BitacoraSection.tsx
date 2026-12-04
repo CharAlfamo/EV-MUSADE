@@ -24,21 +24,21 @@ const ACCION_COLORS: Record<
   { bg: string; text: string; border: string; label: string }
 > = {
   CREATE: {
-    bg: "bg-[#6cbe45]/15",
-    text: "text-[#6cbe45]",
-    border: "border-[#6cbe45]/30",
+    bg: "bg-[#3b5bb5]/15",
+    text: "text-[var(--musade-azul-texto)]",
+    border: "border-[#3b5bb5]/30",
     label: "Creación",
   },
   UPDATE: {
-    bg: "bg-[#7dd3fc]/15",
-    text: "text-[#7dd3fc]",
-    border: "border-[#7dd3fc]/30",
+    bg: "bg-[#3b5bb5]/15",
+    text: "text-[var(--musade-azul-texto)]",
+    border: "border-[#3b5bb5]/30",
     label: "Actualización",
   },
   DELETE: {
-    bg: "bg-[#ee2346]/15",
-    text: "text-[#ee2346]",
-    border: "border-[#ee2346]/30",
+    bg: "bg-[#c8102e]/15",
+    text: "text-[#c8102e]",
+    border: "border-[#c8102e]/30",
     label: "Eliminación",
   },
   SOFT_DELETE: {
@@ -65,7 +65,7 @@ const TABLA_LABELS: Record<string, string> = {
 const selectCls =
   "rounded-xl px-3 py-2 text-sm bg-[var(--ss-input)] text-[var(--ss-text)] " +
   "border border-[var(--ss-border)] outline-none " +
-  "focus:ring-2 focus:ring-[#6cbe45]/25 focus:border-[#6cbe45]/60 transition";
+  "focus:ring-2 focus:ring-[#3b5bb5]/25 focus:border-[#3b5bb5]/60 transition";
 
 function JsonPreview({ raw }: { raw: string | null }) {
   if (!raw) {
@@ -224,7 +224,7 @@ export default function BitacoraSection() {
         <button
           type="button"
           onClick={applyFilters}
-          className="rounded-xl bg-[#ee2346] hover:bg-[#d8203f] px-4 py-2 text-sm font-semibold text-white transition"
+          className="rounded-xl bg-[#c8102e] hover:bg-[#a50d26] px-4 py-2 text-sm font-semibold text-white transition"
         >
           Filtrar
         </button>
@@ -240,7 +240,7 @@ export default function BitacoraSection() {
 
       {/* Error */}
       {error && (
-        <div className="rounded-xl border border-[#ee2346]/30 bg-[#ee2346]/10 px-4 py-3 mb-4 text-sm text-[#ee2346]">
+        <div className="rounded-xl border border-[#c8102e]/30 bg-[#c8102e]/10 px-4 py-3 mb-4 text-sm text-[#c8102e]">
           {error}
         </div>
       )}
@@ -375,7 +375,7 @@ export default function BitacoraSection() {
 
                           {a.datos_despues && (
                             <div className="flex items-start gap-1">
-                              <span className="text-[#6cbe45]/70 text-[10px] mt-0.5 shrink-0">
+                              <span className="text-[#3b5bb5]/70 text-[10px] mt-0.5 shrink-0">
                                 después
                               </span>
                               <JsonPreview raw={a.datos_despues} />

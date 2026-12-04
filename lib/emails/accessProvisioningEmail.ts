@@ -19,7 +19,7 @@ export function getAccessProvisioningEmailHTML(params: {
 
     <!-- Header -->
     <div style="background:#2b2b30;padding:28px;text-align:center;border-radius:8px 8px 0 0;">
-      <h1 style="margin:0;color:#6cbe45;font-size:28px;">🍉 SandíaShake</h1>
+      <h1 style="margin:0;color:#3b5bb5;font-size:28px;">🍉 SandíaShake</h1>
     </div>
 
     <!-- Body -->
@@ -32,7 +32,7 @@ export function getAccessProvisioningEmailHTML(params: {
       </p>
 
       <!-- Password Box -->
-      <div style="margin:28px 0;padding:26px;border:2px dashed #6cbe45;border-radius:8px;background:#f8f8f8;text-align:center;">
+      <div style="margin:28px 0;padding:26px;border:2px dashed #3b5bb5;border-radius:8px;background:#f8f8f8;text-align:center;">
         <div style="font-family:'Courier New',monospace;font-size:22px;letter-spacing:3px;font-weight:bold;color:#2b2b30;">
           ${tempPassword}
         </div>
@@ -46,7 +46,7 @@ export function getAccessProvisioningEmailHTML(params: {
       <!-- CTA -->
       <div style="text-align:center;margin:32px 0;">
         <a href="${loginUrl}"
-           style="display:inline-block;background:#6cbe45;color:#1a1a1d;
+           style="display:inline-block;background:#3b5bb5;color:#1a1a1d;
                   padding:12px 22px;border-radius:6px;text-decoration:none;
                   font-weight:600;font-size:14px;">
           Iniciar sesión

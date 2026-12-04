@@ -42,7 +42,7 @@ export default function ForgotPasswordPage() {
   const inputCls =
     "w-full rounded-xl px-4 py-3 text-sm bg-[var(--ss-input)] text-[var(--ss-text)] " +
     "border border-[var(--ss-border)] outline-none placeholder:text-[var(--ss-text3)] " +
-    "focus:border-[#6cbe45]/60 focus:ring-2 focus:ring-[#6cbe45]/20 transition";
+    "focus:border-[#3b5bb5]/60 focus:ring-2 focus:ring-[#3b5bb5]/20 transition";
 
   const themeToggle = (
     <button
@@ -66,8 +66,8 @@ export default function ForgotPasswordPage() {
             </div>
             <div className="rounded-2xl bg-[var(--ss-surface)] border border-[var(--ss-border)] shadow-sm p-7 text-center space-y-5">
               <div className="flex justify-center">
-                <div className="w-16 h-16 rounded-full bg-[#6cbe45]/15 border border-[#6cbe45]/30 flex items-center justify-center">
-                  <CheckCircle size={28} className="text-[#6cbe45]" />
+                <div className="w-16 h-16 rounded-full bg-[#3b5bb5]/15 border border-[#3b5bb5]/30 flex items-center justify-center">
+                  <CheckCircle size={28} className="text-[var(--musade-azul-texto)]" />
                 </div>
               </div>
               <div className="space-y-1.5">
@@ -85,7 +85,7 @@ export default function ForgotPasswordPage() {
               </div>
               <button
                 onClick={() => router.push("/auth")}
-                className="w-full rounded-xl bg-[#6cbe45] hover:bg-[#5aa63d] text-white py-3 text-sm font-semibold transition-all duration-150 shadow-sm"
+                className="w-full rounded-xl bg-[#24396f] hover:bg-[#1b2c57] text-white py-3 text-sm font-semibold transition-all duration-150 shadow-sm"
               >
                 Ir a iniciar sesión
               </button>
@@ -134,15 +134,15 @@ export default function ForgotPasswordPage() {
               </div>
 
               {error && (
-                <div className="rounded-xl bg-[#ee2346]/10 border border-[#ee2346]/20 px-4 py-3">
-                  <p className="text-xs text-[#ee2346] text-center">{error}</p>
+                <div className="rounded-xl bg-[#c8102e]/10 border border-[#c8102e]/20 px-4 py-3">
+                  <p className="text-xs text-[#c8102e] text-center">{error}</p>
                 </div>
               )}
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-[#6cbe45] hover:bg-[#5aa63d] disabled:opacity-60 text-white py-3 text-sm font-semibold transition-all duration-150 shadow-sm"
+                className="w-full rounded-xl bg-[#24396f] hover:bg-[#1b2c57] disabled:opacity-60 text-white py-3 text-sm font-semibold transition-all duration-150 shadow-sm"
               >
                 {loading ? "Enviando…" : "Enviar acceso temporal"}
               </button>

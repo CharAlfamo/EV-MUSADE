@@ -6,7 +6,7 @@ import { User, Mail, Lock, Check, X, Eye, EyeOff, Edit2 } from "react-feather";
 const inputCls =
   "w-full rounded-xl px-3 py-2.5 text-sm bg-[var(--ss-input)] text-[var(--ss-text)] " +
   "border border-[var(--ss-border)] outline-none " +
-  "focus:ring-2 focus:ring-[#6cbe45]/25 focus:border-[#6cbe45]/60 transition";
+  "focus:ring-2 focus:ring-[#3b5bb5]/25 focus:border-[#3b5bb5]/60 transition";
 
 const cardCls =
   "rounded-2xl bg-[var(--ss-surface)] border border-[var(--ss-border)] shadow-sm";
@@ -60,7 +60,7 @@ export default function PerfilSection() {
   return (
     <div className={cardCls + " p-6"}>
       <h2 className="text-base font-semibold text-[var(--ss-text)] mb-5 flex items-center gap-2">
-        <User size={16} className="text-[#6cbe45]" /> Información del perfil
+        <User size={16} className="text-[var(--musade-azul-texto)]" /> Información del perfil
       </h2>
 
       <form onSubmit={handleSaveProfile} className="space-y-5">
@@ -84,7 +84,7 @@ export default function PerfilSection() {
                 <p className="text-xs text-[#facc15] font-medium">¿Cambiar nombre a <span className="font-bold">"{draftName.trim()}"</span>?</p>
                 <div className="flex gap-2">
                   <button type="button" onClick={() => { setName(draftName.trim()); setEditingName(false); setConfirmName(false); }}
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#6cbe45] hover:bg-[#5aa63d] px-3 py-1.5 text-xs font-semibold text-white transition">
+                    className="inline-flex items-center gap-1 rounded-lg bg-[#24396f] hover:bg-[#1b2c57] px-3 py-1.5 text-xs font-semibold text-white transition">
                     <Check size={12} /> Confirmar
                   </button>
                   <button type="button" onClick={() => { setEditingName(false); setConfirmName(false); }}
@@ -97,7 +97,7 @@ export default function PerfilSection() {
               <div className="flex items-center gap-2">
                 <input type="text" value={draftName} onChange={e => setDraftName(e.target.value)} autoFocus className={inputCls + " flex-1"} />
                 <button type="button" onClick={() => { if (draftName.trim() && draftName.trim() !== name) setConfirmName(true); else { setEditingName(false); } }}
-                  className="shrink-0 p-2 rounded-xl bg-[#6cbe45] hover:bg-[#5aa63d] text-white transition" title="Guardar">
+                  className="shrink-0 p-2 rounded-xl bg-[#24396f] hover:bg-[#1b2c57] text-white transition" title="Guardar">
                   <Check size={14} />
                 </button>
                 <button type="button" onClick={() => { setEditingName(false); setConfirmName(false); }}
@@ -143,13 +143,13 @@ export default function PerfilSection() {
         </div>
 
         {profileMsg && (
-          <div className={`rounded-xl px-4 py-2.5 text-xs border ${profileMsg.includes("actualiz") ? "bg-[#6cbe45]/10 border-[#6cbe45]/30 text-[#6cbe45]" : "bg-[#ee2346]/10 border-[#ee2346]/25 text-[#ee2346]"}`}>
+          <div className={`rounded-xl px-4 py-2.5 text-xs border ${profileMsg.includes("actualiz") ? "bg-[#3b5bb5]/10 border-[#3b5bb5]/30 text-[var(--musade-azul-texto)]" : "bg-[#c8102e]/10 border-[#c8102e]/25 text-[#c8102e]"}`}>
             {profileMsg}
           </div>
         )}
 
         <div className="flex justify-end">
-          <button type="submit" disabled={profileSaving} className="rounded-xl bg-[#6cbe45] hover:bg-[#5aa63d] disabled:opacity-60 px-5 py-2.5 text-sm font-semibold text-white transition">
+          <button type="submit" disabled={profileSaving} className="rounded-xl bg-[#24396f] hover:bg-[#1b2c57] disabled:opacity-60 px-5 py-2.5 text-sm font-semibold text-white transition">
             {profileSaving ? "Guardando…" : "Guardar cambios"}
           </button>
         </div>

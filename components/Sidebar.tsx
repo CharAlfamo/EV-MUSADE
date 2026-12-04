@@ -229,7 +229,7 @@ export function Sidebar({
               className={clsx(
                 "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150",
                 active
-                  ? "bg-[#ee2346]/10 text-[#ee2346]"
+                  ? "bg-[#c8102e]/10 text-[#c8102e]"
                   : "text-[var(--ss-text2)] hover:bg-[var(--ss-overlay)] hover:text-[var(--ss-text)]",
                 collapsed && "justify-center px-2"
               )}
@@ -252,7 +252,7 @@ export function Sidebar({
         {!collapsed && userRole && (
           <div className="flex items-center justify-between px-3 py-1.5 mb-1">
             <span className="text-xs text-[var(--ss-text3)]">Rol</span>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#ee2346] text-white tracking-wide">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#c8102e] text-white tracking-wide">
               {userRole}
             </span>
           </div>
@@ -299,7 +299,7 @@ export function Sidebar({
           title={collapsed ? "Cerrar sesión" : undefined}
           className={clsx(
             "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium w-full transition-all duration-150",
-            "text-[var(--ss-text2)] hover:bg-[#ee2346]/10 hover:text-[#ee2346]",
+            "text-[var(--ss-text2)] hover:bg-[#c8102e]/10 hover:text-[#c8102e]",
             collapsed && "justify-center px-2"
           )}
         >

@@ -5,6 +5,9 @@
 
 /* ─── Design tokens ──────────────────────────────────────── */
 :root {
+  /* Marca MUSADE */
+  --musade-azul-texto: #24396f;
+
   /* Backgrounds */
   --ss-bg:       #f5f5f7;
   --ss-surface:  #ffffff;
@@ -27,6 +30,8 @@
 }
 
 .dark {
+  --musade-azul-texto: #8fa8ea;
+
   /* Backgrounds */
   --ss-bg:       #0c0b0b;
   --ss-surface:  #161415;

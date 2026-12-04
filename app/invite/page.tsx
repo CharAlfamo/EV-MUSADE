@@ -120,7 +120,7 @@ export default function InvitePage() {
 
         <button
           disabled={saving}
-          className="w-full bg-[#6cbe45] py-2 rounded text-white disabled:opacity-60"
+          className="w-full bg-[#24396f] py-2 rounded text-white disabled:opacity-60"
         >
           {saving ? "Guardando..." : "Guardar contraseña"}
         </button>
