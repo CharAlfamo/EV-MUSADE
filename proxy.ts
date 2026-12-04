@@ -1,82 +1,71 @@
+import { createServerClient } from "@supabase/ssr";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { createSupabaseAdmin } from "@/lib/supabase/admin";
 
-export async function proxy(_req: NextRequest) {
+// Páginas que se pueden ver sin iniciar sesión.
+// Las rutas /api no pasan por aquí: cada una debe verificar sus propios permisos.
+const RUTAS_PUBLICAS = [
+  "/auth",
+  "/signup",
+  "/forgot-password",
+  "/verify-email-mfa",
+  "/force-password-change",
+  "/_next",
+  "/assets",
+  "/api",
+];
 
-   const { pathname} = _req.nextUrl;
+const ARCHIVOS_PUBLICOS = /\.(png|jpe?g|svg|webp|ico)$/;
 
-   const proto = _req.headers.get("x-forwarded-proto") ?? "http";
-const host = _req.headers.get("host") ?? "localhost:3000";
-const baseUrl = `${proto}://${host}`;
+export async function proxy(req: NextRequest) {
+  const { pathname } = req.nextUrl;
 
-  const isPublic =
+  if (
     pathname === "/" ||
-    pathname.startsWith("/auth") ||
-    pathname.startsWith("/signup") ||
-    pathname.startsWith("/forgot-password") ||
-    pathname.startsWith("/verify-email-mfa") ||
-    pathname.startsWith("/morosidad") ||
-    pathname.startsWith("/force-password-change") ||
-    pathname.startsWith("/_next") ||
-    pathname.startsWith("/assets") ||
-    pathname === "/favicon.ico" ||
-    pathname.endsWith(".png") ||
-    pathname.endsWith(".jpg") ||
-    pathname.endsWith(".jpeg") ||
-    pathname.endsWith(".svg") ||
-    pathname.endsWith(".webp") ||
-    pathname.endsWith(".ico") ||
-    pathname.startsWith("/api");
-
-  if (isPublic) return NextResponse.next();
-
-//esto lo estoy poniendo aqui para poder acceder al landingpage, ya que de lo contrario me redirige a morosidad aunque no este logueado, porque el middleware se ejecuta antes de que se pueda verificar el auth
-
-const cookie = _req.headers.get("cookie") ?? "";
-
-  // SIN COOKIE = SIN SESIÓN → auth (no morosidad)
-  if (!cookie) {
-    return NextResponse.redirect(new URL("/auth", _req.url));
+    RUTAS_PUBLICAS.some((ruta) => pathname.startsWith(ruta)) ||
+    ARCHIVOS_PUBLICOS.test(pathname)
+  ) {
+    return NextResponse.next();
   }
 
-   const estadoRes = await fetch(`${baseUrl}/api/estado-cuenta`, {
-    headers: { cookie },
-    cache: "no-store",
-  });
+  let res = NextResponse.next({ request: req });
 
-  if (estadoRes.status === 401) {
-    return NextResponse.redirect(new URL("/auth", _req.url));
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll: () => req.cookies.getAll(),
+        setAll: (cookies) => {
+          cookies.forEach(({ name, value }) => req.cookies.set(name, value));
+          res = NextResponse.next({ request: req });
+          cookies.forEach(({ name, value, options }) =>
+            res.cookies.set(name, value, options)
+          );
+        },
+      },
+    }
+  );
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return NextResponse.redirect(new URL("/auth", req.url));
   }
 
-  const estadoJson = await estadoRes.json().catch(() => null);
+  // El cambio de contraseña obligatorio tiene prioridad.
+  const { data: perfil } = await createSupabaseAdmin()
+    .from("usuarios")
+    .select("force_password_change")
+    .eq("auth_user_id", user.id)
+    .maybeSingle();
 
-  // El cambio de contraseña obligatorio tiene prioridad sobre el bloqueo por morosidad
-  if (estadoJson?.force_password_change) {
-    return NextResponse.redirect(new URL("/force-password-change", _req.url));
+  if (perfil?.force_password_change === true) {
+    return NextResponse.redirect(new URL("/force-password-change", req.url));
   }
 
-  if (estadoJson?.blocked) {
-    return NextResponse.redirect(new URL("/morosidad", _req.url));
-  }
-
-// revisar error pendiente de resumen diario
-  // evita loop cuando ya está en /tareasporhacer
-  if (!pathname.startsWith("/tareasporhacer")) {
-const resumenErrorRes = await fetch(`${baseUrl}/api/colaboradores/resumen-error`, {
-  headers: { cookie },
-  cache: "no-store",
-});
-
-
-if (resumenErrorRes.ok) {
-  const resumenErrorJson = await resumenErrorRes.json().catch(() => null);
-
-  if (resumenErrorJson?.hasError) {
-    return NextResponse.redirect(new URL("/tareasporhacer", _req.url));
-  }
-}
-  }
-
-
-  return NextResponse.next();
+  return res;
 }

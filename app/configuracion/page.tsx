@@ -1,16 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useState, Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Shell } from "@/components/Shell";
 import BitacoraSection from "@/components/configuracion/BitacoraSection";
 import PerfilSection from "@/components/PerfilSection";
 
 
 import {
-  Users, Edit2, Trash2,
-  Link as LinkIcon, Database, Cloud, CheckCircle,
-  RefreshCw, X,
+  Users, Edit2, Trash2, RefreshCw, X,
 } from "react-feather";
 
 /* ─── types ─── */
@@ -32,7 +30,7 @@ export type UsuarioSistema = {
   estado: EstadoUsuario;
 };
 
-type Tab = "perfil" | "usuarios" | "integraciones" | "sistema" | "bitacora";
+type Tab = "perfil" | "usuarios" | "bitacora";
 
 /* ─── helpers ─── */
 
@@ -93,9 +91,8 @@ function RolBadge({ rol }: { rol: RolUsuario }) {
 
 /* ═══════════════════════════════════════════════════════ */
 
-function ConfiguracionPage() {
+export default function ConfiguracionPage() {
   const router      = useRouter();
-  const searchParams = useSearchParams();
 
   const [activeTab, setActiveTab] = useState<Tab>("perfil");
 
@@ -108,29 +105,6 @@ function ConfiguracionPage() {
   const [usersErr, setUsersErr]           = useState<string | null>(null);
   const [noAuth, setNoAuth]               = useState(false);
   const [userModalError, setUserModalError] = useState<string | null>(null);
-
-  /* drive */
-  const [driveConnected, setDriveConnected] = useState(false);
-  const [driveExpired, setDriveExpired]     = useState(false);
-  const [driveEmail, setDriveEmail]         = useState("");
-
-  /* db / hosting */
-  const [dbProvider, setDbProvider]         = useState("Supabase (PostgreSQL)");
-  const [dbRealtime, setDbRealtime]         = useState(true);
-  const [dbRls, setDbRls]                   = useState(true);
-  const [hostingProvider, setHostingProvider] = useState("Railway");
-  const [envMode, setEnvMode]               = useState<"Testing" | "Production">("Testing");
-
-  /* ── load drive ── */
-  useEffect(() => {
-    if (searchParams.get("drive") === "connected") {
-      setDriveConnected(true); setDriveExpired(false);
-    }
-    fetch("/api/google-drive/status")
-      .then(r => r.json())
-      .then(d => { setDriveConnected(d.connected); setDriveExpired(d.expired ?? false); setDriveEmail(d.google_email ?? ""); })
-      .catch(() => {});
-  }, [searchParams]);
 
   /* ── load users ── */
   async function cargarUsuarios() {
@@ -224,8 +198,6 @@ function ConfiguracionPage() {
   const TABS: { id: Tab; label: string }[] = [
     { id: "perfil",         label: "Perfil" },
     { id: "usuarios",       label: "Usuarios" },
-    { id: "integraciones",  label: "Integraciones" },
-    { id: "sistema",        label: "Sistema" },
     { id: "bitacora",       label: "Bitácora" },
   ];
 
@@ -355,120 +327,6 @@ function ConfiguracionPage() {
         </div>
       )}
 
-      {/* ═══════ INTEGRACIONES ═══════ */}
-      {activeTab === "integraciones" && (
-        <div className={cardCls + " p-6"}>
-          <h2 className="text-base font-semibold text-[var(--ss-text)] mb-5 flex items-center gap-2">
-            <LinkIcon size={16} className="text-[#7dd3fc]" /> Google Drive
-          </h2>
-
-          {driveExpired ? (
-            <div className="rounded-xl bg-[#ee2346]/10 border border-[#ee2346]/25 p-4 space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#ee2346]" />
-                <span className="text-sm font-semibold text-[#ee2346]">Token expirado</span>
-              </div>
-              <p className="text-xs text-[var(--ss-text2)]">La conexión con Google Drive ha expirado. Reconectá para seguir usando la integración.</p>
-              <button type="button" onClick={() => { window.location.href = "/api/oauth2/connect"; }} className="inline-flex items-center gap-2 rounded-xl bg-[#ee2346] hover:bg-[#d8203f] px-4 py-2 text-sm font-semibold text-white transition">
-                Reconectar Google Drive
-              </button>
-            </div>
-          ) : driveConnected ? (
-            <div className="rounded-xl bg-[#6cbe45]/10 border border-[#6cbe45]/25 p-4 space-y-3">
-              <div className="flex items-center gap-2">
-                <CheckCircle size={16} className="text-[#6cbe45]" />
-                <span className="text-sm font-semibold text-[#6cbe45]">Google Drive conectado</span>
-              </div>
-              {driveEmail && <p className="text-xs text-[var(--ss-text2)]">Cuenta: <span className="text-[#7dd3fc] font-medium">{driveEmail}</span></p>}
-              <p className="text-xs text-[var(--ss-text3)]">Los archivos se almacenan automáticamente. Explorá desde <a href="/archivos" className="text-[#7dd3fc] hover:underline">Archivos</a>.</p>
-              <button type="button" onClick={() => { window.location.href = "/api/oauth2/connect"; }} className="inline-flex items-center gap-2 rounded-xl border border-[var(--ss-border)] px-4 py-2 text-sm text-[var(--ss-text2)] hover:bg-[var(--ss-overlay)] transition">
-                Conectar con otra cuenta
-              </button>
-            </div>
-          ) : (
-            <div className="rounded-xl bg-[var(--ss-raised)] border border-[var(--ss-border)] p-4 space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[var(--ss-text3)]" />
-                <span className="text-sm font-medium text-[var(--ss-text2)]">Google Drive no conectado</span>
-              </div>
-              <p className="text-xs text-[var(--ss-text3)]">Conectá tu cuenta de Google para almacenar archivos de tareas directamente en tu Drive. Se crearán carpetas automáticas por organización y tarea.</p>
-              <button type="button" onClick={() => { window.location.href = "/api/oauth2/connect"; }} className="inline-flex items-center gap-2 rounded-xl bg-white hover:bg-gray-100 px-5 py-2 text-sm font-semibold text-gray-700 shadow-sm transition">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
-                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18A10.96 10.96 0 0 0 1 12c0 1.77.42 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
-                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-                </svg>
-                Conectar Google Drive
-              </button>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* ═══════ SISTEMA ═══════ */}
-      {activeTab === "sistema" && (
-        <div className="space-y-5">
-          {/* Database */}
-          <div className={cardCls + " p-6"}>
-            <h2 className="text-base font-semibold text-[var(--ss-text)] mb-5 flex items-center gap-2">
-              <Database size={16} className="text-[#6cbe45]" /> Base de datos
-            </h2>
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-xl bg-[var(--ss-raised)] border border-[var(--ss-border)] p-4 space-y-2">
-                <label className="text-xs font-medium text-[var(--ss-text2)] block">Proveedor</label>
-                <input value={dbProvider} onChange={e => setDbProvider(e.target.value)} className={inputCls} />
-                <p className="text-[11px] text-[var(--ss-text3)]">Recomendado: Supabase (PostgreSQL) por Auth + RLS + escalabilidad.</p>
-              </div>
-              <div className="rounded-xl bg-[var(--ss-raised)] border border-[var(--ss-border)] p-4 space-y-3">
-                {[
-                  { label: "Realtime habilitado", val: dbRealtime, set: setDbRealtime },
-                  { label: "Row Level Security (RLS)", val: dbRls,      set: setDbRls      },
-                ].map(f => (
-                  <label key={f.label} className="flex items-center gap-3 text-sm text-[var(--ss-text2)] cursor-pointer">
-                    <input type="checkbox" checked={f.val} onChange={e => f.set(e.target.checked)} className="rounded border-[var(--ss-border)] text-[#6cbe45] focus:ring-[#6cbe45]" />
-                    {f.label}
-                  </label>
-                ))}
-                <p className="text-[11px] text-[var(--ss-text3)]">RLS asegura que cada rol solo vea lo permitido.</p>
-              </div>
-            </div>
-            <div className="mt-4 flex justify-end">
-              <button type="button" onClick={() => alert("Guardar DB (pendiente)")} className="rounded-xl bg-[#6cbe45] hover:bg-[#5aa63d] px-5 py-2.5 text-sm font-semibold text-white transition">
-                Guardar base de datos
-              </button>
-            </div>
-          </div>
-
-          {/* Hosting */}
-          <div className={cardCls + " p-6"}>
-            <h2 className="text-base font-semibold text-[var(--ss-text)] mb-5 flex items-center gap-2">
-              <Cloud size={16} className="text-[#7dd3fc]" /> Hosting
-            </h2>
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-xl bg-[var(--ss-raised)] border border-[var(--ss-border)] p-4 space-y-2">
-                <label className="text-xs font-medium text-[var(--ss-text2)] block">Proveedor</label>
-                <input value={hostingProvider} onChange={e => setHostingProvider(e.target.value)} className={inputCls} />
-                <p className="text-[11px] text-[var(--ss-text3)]">Sugerido: Railway para test y prod con despliegue por ramas.</p>
-              </div>
-              <div className="rounded-xl bg-[var(--ss-raised)] border border-[var(--ss-border)] p-4 space-y-2">
-                <label className="text-xs font-medium text-[var(--ss-text2)] block">Entorno activo</label>
-                <select value={envMode} onChange={e => setEnvMode(e.target.value as "Testing" | "Production")} className={inputCls}>
-                  <option value="Testing">Testing</option>
-                  <option value="Production">Production</option>
-                </select>
-                <p className="text-[11px] text-[var(--ss-text3)]">Testing: rama de pruebas · Production: rama main.</p>
-              </div>
-            </div>
-            <div className="mt-4 flex justify-end">
-              <button type="button" onClick={() => alert("Guardar hosting (pendiente)")} className="rounded-xl bg-[#6cbe45] hover:bg-[#5aa63d] px-5 py-2.5 text-sm font-semibold text-white transition">
-                Guardar hosting
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* ═══════ BITÁCORA ═══════ */}
       {activeTab === "bitacora" && <BitacoraSection />}
 
@@ -535,13 +393,5 @@ function ConfiguracionPage() {
         </div>
       )}
     </Shell>
-  );
-}
-
-export default function ConfiguracionPageWrapper() {
-  return (
-    <Suspense>
-      <ConfiguracionPage />
-    </Suspense>
   );
 }

@@ -91,7 +91,7 @@ export default function VerifyEmailMFAPage() {
 
           {/* Logo */}
           <div className="flex justify-center">
-            <img src="/mock-logo-sandia-con-chole.png" alt="SandiaShake" style={{ height: 40, width: "auto" }} />
+            <img src="/musade-logo.jpg" alt="MUSADE" style={{ height: 40, width: "auto" }} />
           </div>
 
           {/* Card */}
