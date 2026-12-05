@@ -2,21 +2,30 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Plus, Search, X } from "react-feather";
-import { PROVINCIAS, calcularEdad } from "@/lib/expedientes/campos";
+import {
+  ESCOLARIDADES,
+  ESTADOS_CIVILES,
+  PROVINCIAS,
+  TIPOS_IDENTIFICACION,
+  calcularEdad,
+} from "@/lib/expedientes/campos";
 
 type Expediente = {
   id_expediente: number;
-  identificacion: string;
+  codigo: string;
+  estado: string;
+  identificacion: string | null;
   nombre: string;
   primer_apellido: string;
   segundo_apellido: string | null;
-  fecha_nacimiento: string;
+  fecha_nacimiento: string | null;
   provincia: string | null;
   canton: string | null;
   creado_en: string;
 };
 
 const FORM_VACIO = {
+  tipo_identificacion: "",
   identificacion: "",
   nombre: "",
   primer_apellido: "",
@@ -35,6 +44,7 @@ const FORM_VACIO = {
 };
 
 type Campo = keyof typeof FORM_VACIO;
+const MARCAS_VACIAS = { identificacion_pendiente: false, fecha_nacimiento_desconocida: false };
 
 const inputCls =
   "w-full rounded-xl px-3 py-2.5 text-sm bg-[var(--ss-input)] text-[var(--ss-text)] " +
@@ -57,6 +67,8 @@ export default function ExpedientesPage() {
   const [errorForm, setErrorForm] = useState("");
   const [guardando, setGuardando] = useState(false);
   const [aviso, setAviso] = useState("");
+  const [marcas, setMarcas] = useState(MARCAS_VACIAS);
+  const [duplicado, setDuplicado] = useState(false);
 
   const cargar = useCallback(async () => {
     setCargando(true);
@@ -84,6 +96,8 @@ export default function ExpedientesPage() {
   function cerrarFormulario() {
     setAbierto(false);
     setForm(FORM_VACIO);
+    setMarcas(MARCAS_VACIAS);
+    setDuplicado(false);
     setErrorForm("");
   }
 
@@ -97,10 +111,14 @@ export default function ExpedientesPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
+          ...marcas,
+          // El segundo clic confirma que no es la misma persona.
+          confirmar_duplicado: duplicado,
           ayuda_imas: form.ayuda_imas === "" ? null : form.ayuda_imas === "si",
         }),
       });
       const json = await res.json();
+      setDuplicado(json.posibleDuplicado === true);
       if (!res.ok) throw new Error(json.error);
       cerrarFormulario();
       setAviso("Expediente creado.");
@@ -119,11 +137,11 @@ export default function ExpedientesPage() {
   const filtro = normalizar(busqueda.trim());
   const filtrados = expedientes.filter((x) =>
     normalizar(
-      `${x.identificacion} ${x.nombre} ${x.primer_apellido} ${x.segundo_apellido ?? ""}`
+      `${x.codigo} ${x.identificacion ?? ""} ${x.nombre} ${x.primer_apellido} ${x.segundo_apellido ?? ""}`
     ).includes(filtro)
   );
 
-  function entrada(campo: Campo, etiqueta: string, extra?: { type?: string; required?: boolean }) {
+  function entrada(campo: Campo, etiqueta: string, extra?: { type?: string; required?: boolean; disabled?: boolean }) {
     return (
       <label className="block space-y-1.5">
         <span className="text-xs font-medium text-[var(--ss-text2)]">
@@ -133,9 +151,13 @@ export default function ExpedientesPage() {
         <input
           type={extra?.type ?? "text"}
           required={extra?.required}
+          disabled={extra?.disabled}
           value={form[campo]}
-          onChange={(e) => setForm({ ...form, [campo]: e.target.value })}
-          className={inputCls}
+          onChange={(e) => {
+            setDuplicado(false);
+            setForm({ ...form, [campo]: e.target.value });
+          }}
+          className={`${inputCls} disabled:opacity-50`}
         />
       </label>
     );
@@ -155,6 +177,24 @@ export default function ExpedientesPage() {
             <option key={valor} value={valor}>{texto}</option>
           ))}
         </select>
+      </label>
+    );
+  }
+
+  function casilla(marca: keyof typeof MARCAS_VACIAS, etiqueta: string) {
+    return (
+      <label className="flex items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={marcas[marca]}
+          onChange={(e) => {
+            setMarcas({ ...marcas, [marca]: e.target.checked });
+            if (marca === "fecha_nacimiento_desconocida" && e.target.checked) {
+              setForm({ ...form, fecha_nacimiento: "" });
+            }
+          }}
+        />
+        {etiqueta}
       </label>
     );
   }
@@ -179,18 +219,26 @@ export default function ExpedientesPage() {
           <section className={cardCls}>
             <h2 className="text-sm font-semibold text-[var(--musade-azul-texto)]">A. Datos personales</h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {entrada("identificacion", "Identificación", { required: true })}
+              {selector("tipo_identificacion", "Tipo de identificación", TIPOS_IDENTIFICACION)}
+              {entrada("identificacion", "Número de identificación", {
+                disabled: form.tipo_identificacion === "SIN_DOCUMENTO",
+              })}
+              {casilla("identificacion_pendiente", "Identificación pendiente de verificar")}
               {entrada("nombre", "Nombre", { required: true })}
               {entrada("primer_apellido", "Primer apellido", { required: true })}
               {entrada("segundo_apellido", "Segundo apellido")}
-              {entrada("fecha_nacimiento", "Fecha de nacimiento", { type: "date", required: true })}
+              {entrada("fecha_nacimiento", "Fecha de nacimiento", {
+                type: "date",
+                disabled: marcas.fecha_nacimiento_desconocida,
+              })}
               <div className="space-y-1.5">
                 <span className="text-xs font-medium text-[var(--ss-text2)]">Edad</span>
                 <p className="px-3 py-2.5 text-sm">{edad === null ? "—" : `${edad} años`}</p>
               </div>
+              {casilla("fecha_nacimiento_desconocida", "Fecha de nacimiento desconocida")}
               {entrada("nacionalidad", "Nacionalidad")}
-              {entrada("estado_civil", "Estado civil")}
-              {entrada("escolaridad", "Escolaridad")}
+              {selector("estado_civil", "Estado civil", ESTADOS_CIVILES)}
+              {selector("escolaridad", "Escolaridad", ESCOLARIDADES)}
               {entrada("ocupacion", "Ocupación")}
               {entrada("genero", "Género")}
               {selector("ayuda_imas", "¿Recibe ayuda del IMAS?", [["si", "Sí"], ["no", "No"]])}
@@ -211,7 +259,7 @@ export default function ExpedientesPage() {
 
           <div className="flex gap-3">
             <button type="submit" className={botonCls} disabled={guardando}>
-              {guardando ? "Guardando…" : "Guardar expediente"}
+              {guardando ? "Guardando…" : duplicado ? "Es otra persona, guardar" : "Guardar expediente"}
             </button>
             <button type="button" onClick={cerrarFormulario} disabled={guardando}
               className="inline-flex items-center gap-2 rounded-xl border border-[var(--ss-border-md)] px-4 py-2.5 text-sm">
@@ -226,7 +274,7 @@ export default function ExpedientesPage() {
             <input
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
-              placeholder="Buscar por identificación o nombre…"
+              placeholder="Buscar por código, identificación o nombre…"
               aria-label="Buscar expedientes"
               className={`${inputCls} pl-9`}
             />
@@ -245,23 +293,27 @@ export default function ExpedientesPage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="text-left text-xs text-[var(--ss-text3)]">
+                    <th className="py-2 pr-4">Código</th>
                     <th className="py-2 pr-4">Identificación</th>
                     <th className="py-2 pr-4">Nombre</th>
                     <th className="py-2 pr-4">Edad</th>
                     <th className="py-2 pr-4">Ubicación</th>
-                    <th className="py-2">Creado</th>
+                    <th className="py-2 pr-4">Creado</th>
+                    <th className="py-2">Estado</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filtrados.map((x) => (
                     <tr key={x.id_expediente} className="border-t border-[var(--ss-border)]">
-                      <td className="py-3 pr-4">{x.identificacion}</td>
+                      <td className="py-3 pr-4">{x.codigo}</td>
+                      <td className="py-3 pr-4">{x.identificacion ?? "—"}</td>
                       <td className="py-3 pr-4 font-medium">
                         {[x.nombre, x.primer_apellido, x.segundo_apellido].filter(Boolean).join(" ")}
                       </td>
-                      <td className="py-3 pr-4">{calcularEdad(x.fecha_nacimiento) ?? "—"}</td>
+                      <td className="py-3 pr-4">{calcularEdad(x.fecha_nacimiento ?? "") ?? "—"}</td>
                       <td className="py-3 pr-4">{[x.canton, x.provincia].filter(Boolean).join(", ") || "—"}</td>
-                      <td className="py-3">{new Date(x.creado_en).toLocaleDateString("es-CR")}</td>
+                      <td className="py-3 pr-4">{new Date(x.creado_en).toLocaleDateString("es-CR")}</td>
+                      <td className="py-3">{x.estado === "CERRADO" ? "Cerrado" : "Activo"}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -10,12 +10,37 @@ export const PROVINCIAS = [
   "Limón",
 ] as const;
 
-export const CAMPOS_OBLIGATORIOS = [
-  "identificacion",
-  "nombre",
-  "primer_apellido",
-  "fecha_nacimiento",
+export const TIPOS_IDENTIFICACION = [
+  ["CEDULA", "Cédula nacional"],
+  ["DIMEX", "DIMEX"],
+  ["PASAPORTE", "Pasaporte"],
+  ["OTRO", "Otro documento"],
+  ["SIN_DOCUMENTO", "Sin documento de identificación"],
 ] as const;
+
+export const ESTADOS_CIVILES = [
+  ["SOLTERA", "Soltera"],
+  ["CASADA", "Casada"],
+  ["DIVORCIADA", "Divorciada"],
+  ["VIUDA", "Viuda"],
+  ["UNION_LIBRE", "Unión libre"],
+  ["OTRA", "Otra"],
+] as const;
+
+export const ESCOLARIDADES = [
+  ["SIN_ESCOLARIDAD", "Sin escolaridad"],
+  ["PRIMARIA_INCOMPLETA", "Primaria incompleta"],
+  ["PRIMARIA_COMPLETA", "Primaria completa"],
+  ["SECUNDARIA_INCOMPLETA", "Secundaria incompleta"],
+  ["SECUNDARIA_COMPLETA", "Secundaria completa"],
+  ["TECNICA", "Educación técnica"],
+  ["UNIVERSITARIA_INCOMPLETA", "Universitaria incompleta"],
+  ["UNIVERSITARIA_COMPLETA", "Universitaria completa"],
+  ["OTRA", "Otra"],
+  ["NO_INDICA", "No indica"],
+] as const;
+
+export const CAMPOS_OBLIGATORIOS = ["nombre", "primer_apellido"] as const;
 
 export const CAMPOS_OPCIONALES = [
   "segundo_apellido",
@@ -29,6 +54,18 @@ export const CAMPOS_OPCIONALES = [
   "distrito",
   "otras_senas",
 ] as const;
+
+export function esOpcion(
+  opciones: readonly (readonly [string, string])[],
+  valor: unknown
+) {
+  return opciones.some(([codigo]) => codigo === valor);
+}
+
+/** Para comparar nombres sin importar tildes ni mayúsculas. */
+export function normalizarTexto(texto: string) {
+  return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+}
 
 /** Evita duplicados como "1-1111-1111" y "111111111". */
 export function normalizarIdentificacion(valor: string) {
